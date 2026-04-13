@@ -1,8 +1,10 @@
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from dotenv import load_dotenv
 import datetime
 import pandas
 import collections
+import os
 
 
 def write_year(bakery_age):
@@ -24,7 +26,9 @@ def write_year(bakery_age):
 
 
 def main():
-    cakes_list = pandas.read_excel('cakes3.xlsx', na_values=['N/A', 'NA'], keep_default_na=False).to_dict('records')
+    load_dotenv()
+    xlsx_file = os.getenv("XLSX_FILE")
+    cakes_list = pandas.read_excel(xlsx_file, na_values=['N/A', 'NA'], keep_default_na=False).to_dict('records')
     dict_of_lists = collections.defaultdict(list)
     for cake in cakes_list:
         dict_of_lists[cake['Категория']].append(cake)
